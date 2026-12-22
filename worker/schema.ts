@@ -71,6 +71,14 @@ const statements = [
     data BLOB NOT NULL,
     created_at TEXT NOT NULL DEFAULT (datetime('now'))
   )`,
+  // プランの名前と説明の直し（2026-12-22）。前の文のままの行だけを直す（宿の方が変えた内容は上書きしない）
+  `UPDATE plans SET desc_ja = '獲れたての海の幸と自家栽培の野菜のご夕食に、ご朝食が付きます。', desc_en = 'Dinner with freshly caught seafood and home-grown vegetables, plus breakfast.' WHERE id = 'standard' AND desc_ja = '獲れたての海の幸と自家栽培の野菜を使ったご夕食と、ご朝食付きのプランです。料金は大人1名の料金です。'`,
+  `UPDATE plans SET name_ja = '伊勢海老プラン 1泊2食付き', name_en = 'Spiny lobster plan with dinner and breakfast' WHERE id = 'ise-ebi' AND name_ja = '伊勢エビパックプラン 1泊2食付き'`,
+  `UPDATE plans SET desc_ja = '通常プランのご夕食に、伊勢海老をお付けします。', desc_en = 'The standard plan, with spiny lobster added to dinner.' WHERE id = 'ise-ebi' AND desc_ja = 'ご夕食に伊勢海老が付くプランです。料金は大人1名の料金です。'`,
+  `UPDATE plans SET name_ja = 'アワビプラン 1泊2食付き', name_en = 'Abalone plan with dinner and breakfast' WHERE id = 'awabi' AND name_ja = 'アワビの踊り焼きプラン 1泊2食付き'`,
+  `UPDATE plans SET desc_ja = '通常プランのご夕食に、アワビをお付けします。', desc_en = 'The standard plan, with abalone added to dinner.' WHERE id = 'awabi' AND desc_ja = 'ご夕食にアワビの踊り焼きが付くプランです。料金は大人1名の料金です。'`,
+  `UPDATE plans SET name_ja = '伊勢海老・アワビプラン 1泊2食付き', name_en = 'Spiny lobster and abalone plan with dinner and breakfast' WHERE id = 'ebi-awabi' AND name_ja = 'エビ・アワビプラン 1泊2食付き'`,
+  `UPDATE plans SET desc_ja = '通常プランのご夕食に、伊勢海老とアワビの両方をお付けします。', desc_en = 'The standard plan, with both spiny lobster and abalone added to dinner.' WHERE id = 'ebi-awabi' AND desc_ja = 'ご夕食に伊勢海老とアワビが付くプランです。料金は大人1名の料金です。'`,
 ]
 
 let ready: Promise<unknown> | null = null
